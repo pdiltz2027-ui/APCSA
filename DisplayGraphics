@@ -1,0 +1,85 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
+ */
+package displaygraphics;
+
+import java.awt.*;
+import javax.swing.*;
+
+public class DisplayGraphics extends JPanel {
+
+    // this is a constructor method.
+    public DisplayGraphics() {
+        super();
+    }
+
+    public void paintComponent(Graphics g) {
+        final int MID = 150;
+        final int TOP = 50;
+
+        // ground - flipped to the top
+        g.setColor(Color.lightGray);
+        g.fillRect(0, 25, 300, 50);
+
+        // sun - flipped to bottom right
+        g.setColor(Color.yellow);
+        g.fillOval(260, 210, 80, 80);
+
+        // snowman - flipped upside down
+        g.setColor(Color.white);
+
+        // lower torso
+        g.fillOval(MID - 50, 110, 100, 60);
+
+        // upper torso
+        g.fillOval(MID - 35, 155, 70, 50);
+
+        // head
+        g.fillOval(MID - 20, 210, 40, 40);
+
+        // eyes
+        g.setColor(Color.black);
+        g.fillOval(MID - 10, 240, 5, 5);
+        g.fillOval(MID + 5, 240, 5, 5);
+
+        // smile
+        g.drawArc(MID - 10, 215, 20, 10, 10, 160);
+
+        // left arm
+        g.drawLine(MID - 25, 195, MID - 50, 215);
+
+        // right arm
+        g.drawLine(MID + 25, 195, MID + 55, 195);
+
+        // hat - now underneath the head
+        g.fillRect(MID - 15, 250, 30, 25);
+        g.drawLine(MID - 25, 250, MID + 25, 250);
+
+        // tree - flipped upside down
+        g.setColor(Color.GREEN);
+        g.fillPolygon(
+            new int[] {125, 80, 25},
+            new int[] {50, 230, 50},
+            3
+        );
+    }
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String arg[]) {
+
+        // create a new JFrame object
+        JFrame frame = new JFrame("Display Graphics");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(400, 300);
+
+        // create panel
+        DisplayGraphics panel = new DisplayGraphics();
+
+        // make panel the content pane
+        frame.setContentPane(panel);
+        frame.setVisible(true);
+    }
+}
