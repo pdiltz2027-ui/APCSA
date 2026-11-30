@@ -1,0 +1,304 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
+ */
+package horseracinggame;
+
+import java.util.Scanner;
+import java.util.Random;
+
+/**
+ *
+ * @author pdiltz2027
+ */
+public class HorseRacingGame {
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+        Random random = new Random();
+
+        String[] horses = {
+            "John", "Mike", "David", "James"
+        };
+
+        int payout = 3;
+        int playAgain = 1;
+
+        // Best run statistics
+        int bestBalance = 0;
+        int bestProfit = 0;
+        int bestRaces = 0;
+        int bestWins = 0;
+
+        System.out.println("================================");
+        System.out.println("       HORSE RACING GAME");
+        System.out.println("================================");
+
+        // Main game loop
+        while (playAgain == 1) {
+
+            // Reset money and statistics for a new run
+            int balance = 1000;
+            int startingBalance = 1000;
+
+            int racesPlayed = 0;
+            int racesWon = 0;
+
+            int cashOut = 0;
+
+            System.out.println("\n================================");
+            System.out.println("          NEW RUN");
+            System.out.println("================================");
+
+            System.out.println("Starting Balance: $1000");
+
+            // Race loop
+            while (balance > 0 && cashOut == 0) {
+
+                System.out.println("\n================================");
+                System.out.println("          CURRENT STATS");
+                System.out.println("================================");
+
+                System.out.println("Balance: $" + balance);
+                System.out.println("Races Played: " + racesPlayed);
+                System.out.println("Races Won: " + racesWon);
+
+                // Display horses
+                System.out.println("\n================================");
+                System.out.println("        HORSE SELECTION");
+                System.out.println("================================");
+
+                for (int i = 0; i < 4; i++) {
+                    System.out.println((i + 1) + ". " + horses[i]);
+                }
+
+                System.out.println("\nPayout: 3 to 1");
+
+                // Choose horse
+                System.out.print("\nChoose a horse (1-4): ");
+                int horseChoice = input.nextInt();
+
+                if (horseChoice < 1 || horseChoice > 4) {
+                    System.out.println("Invalid horse choice!");
+                    continue;
+                }
+
+                int selectedHorse = horseChoice - 1;
+
+                System.out.println("\nYou selected " + horses[selectedHorse]);
+
+                // Place bet
+                System.out.print("How much would you like to bet? $");
+                int bet = input.nextInt();
+
+                if (bet <= 0 || bet > balance) {
+                    System.out.println("Invalid bet!");
+                    continue;
+                }
+
+                int winnings = bet * payout;
+
+                System.out.println("\nPotential Profit: $" + winnings);
+                System.out.println("Total Return: $" + (winnings + bet));
+
+                // Race countdown
+                System.out.println("\n================================");
+                System.out.println("         THE RACE BEGINS!");
+                System.out.println("================================");
+
+                System.out.println("3...");
+                System.out.println("2...");
+                System.out.println("1...");
+                System.out.println("GO!");
+
+                int[] progress = new int[4];
+
+                int winner = -1;
+                int round = 0;
+
+                // Run race
+                while (winner == -1) {
+
+                    round++;
+
+                    System.out.println("\n================================");
+                    System.out.println("           ROUND " + round);
+                    System.out.println("================================");
+
+                    // Move every horse equally
+                    for (int i = 0; i < 4; i++) {
+
+                        int movement = random.nextInt(6) + 1;
+
+                        progress[i] = progress[i] + movement;
+                    }
+
+                    // Count finishers
+                    int finishers = 0;
+
+                    for (int i = 0; i < 4; i++) {
+
+                        if (progress[i] >= 40) {
+                            finishers++;
+                        }
+                    }
+
+                    // Randomly select a winner if multiple horses finish
+                    if (finishers > 0) {
+
+                        int winningPosition = random.nextInt(finishers);
+                        int count = 0;
+
+                        for (int i = 0; i < 4; i++) {
+
+                            if (progress[i] >= 40) {
+
+                                if (count == winningPosition) {
+                                    winner = i;
+                                }
+
+                                count++;
+                            }
+                        }
+                    }
+
+                    // Display race progress
+                    for (int i = 0; i < 4; i++) {
+
+                        System.out.printf("%-10s ", horses[i]);
+
+                        for (int j = 0; j < progress[i] && j < 40; j++) {
+                            System.out.print("-");
+                        }
+
+                        if (progress[i] >= 40) {
+                            System.out.print("| FINISH!");
+                        }
+
+                        System.out.println();
+                    }
+
+                    if (winner != -1) {
+                        System.out.println("\nWINNER: " + horses[winner] + "!");
+                    }
+                }
+
+                racesPlayed++;
+
+                // Calculate money
+                if (winner == selectedHorse) {
+
+                    balance = balance + winnings;
+                    racesWon++;
+
+                    System.out.println("\nCONGRATULATIONS!");
+                    System.out.println("Your horse won!");
+                    System.out.println("You made $" + winnings + " profit!");
+
+                } else {
+
+                    balance = balance - bet;
+
+                    System.out.println("\nYour horse lost!");
+                    System.out.println("You lost $" + bet + ".");
+                }
+
+                // Display race results
+                System.out.println("\n================================");
+                System.out.println("          RACE RESULTS");
+                System.out.println("================================");
+
+                System.out.println("Winning Horse: " + horses[winner]);
+                System.out.println("Races Played: " + racesPlayed);
+                System.out.println("Races Won: " + racesWon);
+                System.out.println("New Balance: $" + balance);
+
+                // Cash out or continue
+                if (balance > 0) {
+
+                    System.out.println("\n================================");
+                    System.out.println("             MENU");
+                    System.out.println("================================");
+
+                    System.out.println("1. Continue Racing");
+                    System.out.println("2. Cash Out");
+                    System.out.print("Enter choice: ");
+
+                    int choice = input.nextInt();
+
+                    if (choice == 2) {
+                        cashOut = 1;
+                    }
+                }
+            }
+
+            // End of run
+            int profit = balance - startingBalance;
+
+            System.out.println("\n================================");
+            System.out.println("            RUN OVER");
+            System.out.println("================================");
+
+            if (balance <= 0) {
+                System.out.println("You ran out of money!");
+            } else {
+                System.out.println("You cashed out!");
+            }
+
+            System.out.println("Final Balance: $" + balance);
+            System.out.println("Total Profit/Loss: $" + profit);
+            System.out.println("Races Played: " + racesPlayed);
+            System.out.println("Races Won: " + racesWon);
+
+            // Update best run
+            if (balance > bestBalance || bestRaces == 0) {
+
+                bestBalance = balance;
+                bestProfit = profit;
+                bestRaces = racesPlayed;
+                bestWins = racesWon;
+            }
+
+            // Display best run
+            System.out.println("\n================================");
+            System.out.println("             BEST RUN");
+            System.out.println("================================");
+
+            System.out.println("Best Final Balance: $" + bestBalance);
+            System.out.println("Best Profit: $" + bestProfit);
+            System.out.println("Races Played: " + bestRaces);
+            System.out.println("Races Won: " + bestWins);
+
+            // Play again after the run ends
+            System.out.println("\n================================");
+            System.out.println("          PLAY AGAIN?");
+            System.out.println("================================");
+
+            System.out.println("1. PLAY AGAIN");
+            System.out.println("2. EXIT");
+            System.out.print("Enter choice: ");
+
+            playAgain = input.nextInt();
+
+            if (playAgain != 1) {
+                playAgain = 2;
+            }
+        }
+
+        // Final game screen
+        System.out.println("\n================================");
+        System.out.println("          GAME OVER");
+        System.out.println("================================");
+
+        System.out.println("Thanks for playing!");
+
+        System.out.println("\nYour Best Run:");
+        System.out.println("Final Balance: $" + bestBalance);
+        System.out.println("Profit: $" + bestProfit);
+        System.out.println("Races Played: " + bestRaces);
+        System.out.println("Races Won: " + bestWins);
+
+        input.close();
+    }
+}
